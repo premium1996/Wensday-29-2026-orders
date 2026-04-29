@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Furniture | Delivery List</title>
+
+<style>
+:root {
+    --gold: #d4af37;
+    --bg: #0a0a0a;
+    --card: #1a1a1a;
+    --text: #f4f4f4;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.main-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-card::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(transparent, var(--gold), transparent, var(--gold));
+    animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.inner {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+.brand {
+    color: var(--gold);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.sub {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+.info {
+    margin: 15px 0;
+    padding: 12px;
+    border-left: 3px solid var(--gold);
+    background: rgba(212,175,55,0.05);
+    font-size: 13px;
+}
+
+.dt {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gold);
+    margin: 10px 0;
+}
+
+.list {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.item {
+    background: #252525;
+    padding: 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #333;
+    opacity: 0;
+    animation: fade 0.5s forwards;
+}
+
+@keyframes fade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* STATUS COLORS */
+.status {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.ready { color: #00ff99; }
+.pending { color: #ffaa00; }
+.delivered { color: #00ccff; }
+
+.alert {
+    margin-top: 15px;
+    background: #b30000;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-card">
+<div class="inner">
+
+<div class="header">
+<div class="brand">Premium Furniture</div>
+<div class="sub">WOOD & STYLE QUALITY</div>
+</div>
+
+<div class="info">📍 386 Francis Baard St, Pretoria Central</div>
+<div class="info">🚚 Free delivery in Gauteng | R450 nationwide</div>
+
+<div class="dt">
+<span id="date"></span> | <span id="time"></span>
+</div>
+
+<div class="list" id="list"></div>
+
+<div class="alert">
+🚀 ORDERS IN PROGRESS TODAY
+</div>
+
+<div class="footer">
+Excellence in Craftsmanship Since 2010
+</div>
+
+</div>
+</div>
+
+<script>
+const names = [
+"Thandiwe","Nomsa","Zanele","Buhle","Ayanda","Lerato","Mpho","Naledi","Sarah","Grace",
+"Precious","Faith","Hope","Joy","Patience","Nokuthula","Sibongile","Nandi","Lindiwe","Zodwa",
+"Amanda","Cynthia","Esther","Deborah","Ruth","Mavis","Queen","Gloria","Dineo","Tshegofatso",
+"Boitumelo","Kgomotso","Palesa","Refilwe","Mapaseka","Karabo","Onthatile","Keabetswe","neo","portia",
+"Jessica","Michelle","Ashley","Danielle","Chloe","Emma","zinhle","Isabella","Sophia","Mia"
+];
+
+const statuses = [
+    {text:"READY ✔", class:"ready"},
+    {text:"PENDING ⏳", class:"pending"},
+    {text:"DELIVERED ✅", class:"delivered"}
+];
+
+const list = document.getElementById("list");
+
+names.forEach((name, i) => {
+    const status = statuses[Math.floor(Math.random()*statuses.length)];
+
+    const div = document.createElement("div");
+    div.className = "item";
+    div.style.animationDelay = (i * 0.05) + "s";
+
+    div.innerHTML = `
+        <span>${name}</span>
+        <span class="status ${status.class}">${status.text}</span>
+    `;
+
+    list.appendChild(div);
+});
+
+function updateTime(){
+    const now = new Date();
+    document.getElementById("date").innerHTML =
+        now.toLocaleDateString('en-ZA', {day:'numeric', month:'long', year:'numeric'});
+    document.getElementById("time").innerHTML =
+        now.toLocaleTimeString('en-ZA');
+}
+
+setInterval(updateTime,1000);
+updateTime();
+</script>
+
+</body>
+</html>
